@@ -1,0 +1,82 @@
+{
+  "name": "claude-history-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A beautiful, privacy-first viewer for your Claude conversation history",
+  "author": "Jorrik Klijnsma",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jorrikklijnsma/claude-history-viewer.git"
+  },
+  "keywords": [
+    "claude",
+    "anthropic",
+    "conversation",
+    "history",
+    "viewer",
+    "ai",
+    "chat"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "etl": "node etl/etl-1-split-conversations.js && node etl/etl-2-process-memories.js && node etl/etl-3-generate-stats.js",
+    "etl:conversations": "node etl/etl-1-split-conversations.js",
+    "etl:memories": "node etl/etl-2-process-memories.js",
+    "etl:stats": "node etl/etl-3-generate-stats.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "clean": "rm -rf dist node_modules/.cache",
+    "clean:data": "rm -rf public/data/*"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
+    "dexie": "^4.0.9",
+    "html-to-image": "^1.11.13",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1",
+    "react-router-dom": "^7.1.1",
+    "recharts": "^2.15.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.1",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.16",
+    "fake-indexeddb": "^6.2.5",
+    "globals": "^15.14.0",
+    "jsdom": "^25.0.1",
+    "prettier": "^3.4.2",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.2",
+    "vite": "^6.0.6",
+    "vitest": "^2.1.9"
+  }
+}

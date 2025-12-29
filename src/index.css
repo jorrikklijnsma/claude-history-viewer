@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* Custom theme using Tailwind v4 CSS-first config */
+@theme {
+  --color-claude-orange: #d97706;
+  --color-claude-bg-primary: #1a1a1a;
+  --color-claude-bg-secondary: #242424;
+  --color-claude-bg-tertiary: #2e2e2e;
+  --color-claude-text-primary: #e5e5e5;
+  --color-claude-text-secondary: #a3a3a3;
+  --color-claude-text-muted: #737373;
+  --color-claude-border: #404040;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-claude-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-claude-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+/* Code blocks */
+pre {
+  @apply bg-claude-bg-primary rounded-lg p-4 overflow-x-auto text-sm;
+}
+
+code {
+  @apply font-mono text-sm;
+}
+
+/* Inline code */
+:not(pre) > code {
+  @apply bg-claude-bg-tertiary px-1.5 py-0.5 rounded text-claude-orange;
+}
+
+/* Message content */
+.message-content p {
+  @apply mb-3 last:mb-0;
+}
+
+.message-content ul,
+.message-content ol {
+  @apply mb-3 pl-6;
+}
+
+.message-content li {
+  @apply mb-1;
+}
+
+.message-content h1,
+.message-content h2,
+.message-content h3 {
+  @apply font-semibold mb-2 mt-4 first:mt-0;
+}
+
+.message-content h1 {
+  @apply text-xl;
+}
+
+.message-content h2 {
+  @apply text-lg;
+}
+
+.message-content h3 {
+  @apply text-base;
+}
+
+.message-content blockquote {
+  @apply border-l-4 border-claude-border pl-4 italic text-claude-text-secondary;
+}
+
+.message-content a {
+  @apply text-claude-orange hover:underline;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
